@@ -1,0 +1,155 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: #f4f6f8;
+}
+
+/* APP WRAPPER */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* NAVBAR */
+.navbar {
+  width: 100%;
+  background: white;
+  padding: 16px;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+.navbar h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.navbar p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #666;
+}
+
+/* PAGE CENTERING */
+.page {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+}
+
+/* CARD BASE */
+.card,
+.scan-card,
+.risk-card {
+  width: 100%;
+  max-width: 380px;
+  background: white;
+  padding: 28px;
+  border-radius: 20px;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.15);
+  text-align: center;
+}
+
+/* BUTTON */
+button {
+  width: 100%;
+  padding: 16px;
+  margin-top: 16px;
+  background: #0057ff;
+  color: white;
+  border: none;
+  border-radius: 14px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* ============================= */
+/* 📡 CIRCULAR SCANNING ANIMATION */
+/* ============================= */
+
+.scan-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.radar {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #cfe3ff 0%, #90b4ff 70%);
+  position: relative;
+  overflow: hidden;
+  border: 3px solid #2f5cff;
+  margin-bottom: 20px;
+  box-shadow: inset 0 0 25px rgba(47,92,255,0.4);
+}
+
+.radar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 10px rgba(255,255,255,0.6),
+    inset 0 0 30px rgba(47,92,255,0.3);
+}
+
+.sweep {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(47,92,255,0.6),
+    rgba(47,92,255,0),
+    rgba(47,92,255,0)
+  );
+  animation: radar-spin 2s linear infinite;
+}
+
+@keyframes radar-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.scan-text {
+  font-size: 14px;
+  color: #555;
+}
+
+/* ============================= */
+/* 📱 RESPONSIVE BREAKPOINTS */
+/* ============================= */
+
+@media (min-width: 768px) {
+  .card,
+  .scan-card,
+  .risk-card {
+    max-width: 520px;
+    padding: 36px;
+  }
+
+  .navbar h1 {
+    font-size: 26px;
+  }
+
+  .navbar p {
+    font-size: 15px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .card,
+  .scan-card,
+  .risk-card {
+    max-width: 600px;
+  }
+}

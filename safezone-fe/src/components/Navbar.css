@@ -1,0 +1,16 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 24px;
+  background: white;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+}
+
+.logo {
+  font-weight: 700;
+}
+
+.tagline {
+  font-size: 13px;
+  color: #6b7280;
+}
